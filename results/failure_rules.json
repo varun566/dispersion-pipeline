@@ -1,0 +1,71 @@
+{
+  "measured_at": "2026-12-23T02:26:45+00:00",
+  "environment": {
+    "cpu": "Apple M4 Pro",
+    "cores": 14,
+    "platform": "Darwin arm64",
+    "python": "3.12.16"
+  },
+  "config": "high_wind",
+  "tree_depth": 3,
+  "violations": {
+    "miss": 53,
+    "touchdown_speed": 109,
+    "out_of_propellant": 94,
+    "not_landed": 0
+  },
+  "fit": {
+    "seed": 7,
+    "cases": 10000,
+    "failures": 128,
+    "failures_matched": 121,
+    "failures_matched_pct": 94.53125,
+    "cases_matched": 704,
+    "failure_rate_when_matched_pct": 17.1875,
+    "failure_rate_overall_pct": 1.28,
+    "rules": [
+      {
+        "text": "start mass is at most 22,822 kg and start altitude is above 1,284 m",
+        "cases": 156,
+        "failures": 94
+      },
+      {
+        "text": "start mass is above 24,738 kg and start velocity up is at most -102 m/s",
+        "cases": 386,
+        "failures": 23
+      },
+      {
+        "text": "start mass is above 22,822 kg and start velocity up is above -102 m/s and thrust scale is at most 0.938",
+        "cases": 162,
+        "failures": 4
+      }
+    ]
+  },
+  "unseen": {
+    "seed": 1007,
+    "cases": 10000,
+    "failures": 120,
+    "failures_matched": 105,
+    "failures_matched_pct": 87.5,
+    "cases_matched": 710,
+    "failure_rate_when_matched_pct": 14.788732394366196,
+    "failure_rate_overall_pct": 1.2,
+    "rules": [
+      {
+        "text": "start mass is at most 22,822 kg and start altitude is above 1,284 m",
+        "cases": 152,
+        "failures": 80
+      },
+      {
+        "text": "start mass is above 24,738 kg and start velocity up is at most -102 m/s",
+        "cases": 379,
+        "failures": 21
+      },
+      {
+        "text": "start mass is above 22,822 kg and start velocity up is above -102 m/s and thrust scale is at most 0.938",
+        "cases": 179,
+        "failures": 4
+      }
+    ]
+  }
+}

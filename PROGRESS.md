@@ -47,3 +47,11 @@
 - Decision: loading an identical run again is ignored. A different run under the same id is refused unless `--replace` is given.
 - Decision: the compose password is a documented local default on a loopback port. Real values go in `.env`, which git ignores.
 - Next: Phase 6, analysis.
+
+## Phase 6: analysis
+- Done: convergence study with bootstrap intervals, Sobol indices, failure rules, `docs/statistics.md`. All come from `scripts/analyze.py`.
+- Results: 71 tests with a database. The stress run breaks limits in 128 of 10,000 cases. Three plain-language rules match 95% of them, and 88% of the failures in a second run with an unseen seed.
+- Decision: the decision tree is about 60 lines of NumPy instead of scikit-learn, because the plan says to ask before adding dependencies.
+- Finding: Sobol indices of raw miss do not settle, even with 1.8 million flights, because a few crashes hold most of the variance. The plan's raw-miss result is still reported, marked as not settled, and log miss was added. It does settle.
+- Finding: the long ellipse axis needs about 100,000 cases for a 5% interval. The 95th-percentile miss needs far fewer.
+- Next: Phase 7, dashboard.

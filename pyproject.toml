@@ -38,7 +38,7 @@ pythonpath = ["."]
 markers = ["db: needs a PostgreSQL server at DATABASE_URL, skipped when none is reachable"]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 src = [".", "scripts"]
 target-version = "py311"
 extend-exclude = ["web"]

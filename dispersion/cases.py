@@ -14,6 +14,16 @@ import numpy as np
 INPUT_NAMES = ("thrust_scale", "isp_scale", "cd_scale", "wind_e_mps", "wind_n_mps", "mass_kg",
                "x0_m", "y0_m", "z0_m", "vx0_mps", "vy0_mps", "vz0_mps")
 
+# Plain-language name and unit of each input, for reports and the dashboard.
+INPUT_LABELS = {
+    "thrust_scale": ("Thrust scale", ""), "isp_scale": ("Specific impulse scale", ""),
+    "cd_scale": ("Drag scale", ""), "wind_e_mps": ("Wind toward east", "m/s"),
+    "wind_n_mps": ("Wind toward north", "m/s"), "mass_kg": ("Start mass", "kg"),
+    "x0_m": ("Start position east", "m"), "y0_m": ("Start position north", "m"),
+    "z0_m": ("Start altitude", "m"), "vx0_mps": ("Start velocity east", "m/s"),
+    "vy0_mps": ("Start velocity north", "m/s"), "vz0_mps": ("Start velocity up", "m/s"),
+}
+
 # (mean, one sigma) per input. Illustrative values, the same as the companion repo.
 DEFAULT_NORMALS = {
     "thrust_scale": (1.0, 0.02), "isp_scale": (1.0, 0.01), "cd_scale": (1.0, 0.10),
