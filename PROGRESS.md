@@ -71,4 +71,5 @@
 - Coverage: 89% of lines in `dispersion/` and `api/`. The plan sets no minimum. Code that runs in PDG worker processes and command-line entry points is under-counted.
 - Finding: the speedup is 25x on 1 thread and 275x on 14 threads. The plan quotes 87x and about 90x from its sandbox. On this Mac the pure Python version is much faster than it was there, so the 1-thread ratio is smaller.
 - Finding: Slurm scaling is best at 8 tasks. The scheduler had 10 cores, so 16 and 32 tasks only add start-up cost.
-- Open: the repo is not public and CI has not run on GitHub. The Slurm run is single-node. Both are in `HUMAN_STEPS.md`.
+- Published: the repo is public, and the first CI run on GitHub passed all five jobs (Python 3.11 and 3.12 with PostgreSQL, pdg, web, compose).
+- Open: the Slurm run is single-node. The multi-node steps are in `HUMAN_STEPS.md`.
