@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 RUN ?= baseline
 
-.PHONY: setup test lint bench run up down web
+.PHONY: setup test test-db lint bench run up down web
 
 setup:
 	python3 -m venv .venv
@@ -9,6 +9,12 @@ setup:
 
 test:
 	$(PY) -m pytest -q
+
+# Same tests plus the PostgreSQL ones, against the compose database
+DB_URL ?= postgresql://dispersion:$(or $(POSTGRES_PASSWORD),dispersion)@127.0.0.1:$(or $(POSTGRES_PORT),5435)/dispersion
+test-db:
+	docker compose up -d --wait postgres
+	DATABASE_URL=$(DB_URL) $(PY) -m pytest -q
 
 lint:
 	$(PY) -m ruff check .

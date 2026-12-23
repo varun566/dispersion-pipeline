@@ -10,6 +10,16 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12"]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: dispersion
+          POSTGRES_PASSWORD: dispersion   # throwaway database that lives only for this job
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U dispersion" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgresql://dispersion:dispersion@localhost:5432/dispersion
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -39,3 +39,11 @@
 - Decision: Option C, a single-node Slurm in Docker, because no cluster login or cloud VM was available. The plan calls Option C "development only", so the multi-node run stays open in `HUMAN_STEPS.md`.
 - Finding: Linux and macOS agree to about 4e-11 but not bit for bit, because their math libraries differ. Byte-for-byte claims are limited to one platform.
 - Next: Phase 5, storage.
+
+## Phase 5: PostgreSQL and Parquet storage
+- Done: schema, COPY loader, partial index, `docker-compose.yml` with PostgreSQL 16, API store layer, `db`-marked tests, `scripts/benchmark_db.py`.
+- Results: 63 tests pass with a database, against PostgreSQL 16. Five of them are skipped when `DATABASE_URL` is not set. `EXPLAIN` shows the violations query using `cases_flagged`. Load times are in `results/db_load.json`.
+- Decision: with no `DATABASE_URL` the API reads run folders and gives the same answers, and a test compares the two. With a URL set but the server down, it returns 503 and does not fall back silently.
+- Decision: loading an identical run again is ignored. A different run under the same id is refused unless `--replace` is given.
+- Decision: the compose password is a documented local default on a loopback port. Real values go in `.env`, which git ignores.
+- Next: Phase 6, analysis.

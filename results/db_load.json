@@ -1,0 +1,40 @@
+{
+  "measured_at": "2026-12-23T02:22:46+00:00",
+  "environment": {
+    "cpu": "Apple M4 Pro",
+    "cores": 14,
+    "platform": "Darwin arm64",
+    "python": "3.12.16"
+  },
+  "postgres": "16.16",
+  "measures": "read Parquet, check, flag, COPY, commit and ANALYZE",
+  "repeats": 3,
+  "loads": [
+    {
+      "rows": 10000,
+      "load_s": 0.31042183306999505,
+      "all_load_s": [
+        0.3114880411885679,
+        0.30845979205332696,
+        0.31042183306999505
+      ],
+      "rows_per_s": 32214.228944860213
+    },
+    {
+      "rows": 100000,
+      "load_s": 2.606909208931029,
+      "all_load_s": [
+        2.402509167091921,
+        2.622247082879767,
+        2.606909208931029
+      ],
+      "rows_per_s": 38359.60211326474
+    }
+  ],
+  "violations_query": {
+    "rows_in_run": 100000,
+    "flagged_rows": 1171,
+    "uses_partial_index": true,
+    "execution_ms": 0.408
+  }
+}

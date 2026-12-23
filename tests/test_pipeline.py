@@ -8,6 +8,7 @@ from api.main import app
 from dispersion.analysis import GAUSSIAN_3SIGMA_2D, ellipse, flag_violations
 from dispersion.cases import MEANS, sample_cases
 from dispersion.config import RunConfig
+from dispersion.orchestrate import merge, run_local
 from dispersion.run_shard import build_table, read_cases, run_shard
 from dispersion.sim import OUTPUT_NAMES, simulate_batch, simulate_batch_python
 
@@ -55,11 +56,12 @@ def test_ellipse_recovers_a_known_gaussian():
 
 def test_run_to_api_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setenv("RUNS_DIR", str(tmp_path))
-    for s in range(2):
-        run_shard(tmp_path / "demo", RunConfig("demo", cases=100, shards=2), s)
+    cfg = RunConfig("demo", cases=100, shards=2)
+    run_local(tmp_path / "demo", cfg)
+    merge(tmp_path / "demo", cfg)
     client = TestClient(app)
     assert client.get("/runs").json()[0]["run_id"] == "demo"
-    assert client.get("/runs/demo/summary").json()["n_cases"] == 100
-    assert len(client.get("/runs/demo/touchdowns").json()["x"]) == 100
-    assert client.get("/runs/demo/violations").json() == []
+    assert client.get("/runs/demo/summary").json()["summary"]["n_cases"] == 100
+    assert len(client.get("/runs/demo/touchdowns").json()["touch_x_m"]) == 100
+    assert client.get("/runs/demo/violations").json() == {"total": 0, "rows": []}
     assert client.get("/runs/nope/summary").status_code == 404

@@ -1,0 +1,18 @@
+# Local tool only. Every port is bound to this machine.
+name: dispersion-pipeline
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dispersion
+      POSTGRES_DB: dispersion
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dispersion}   # local default, override in .env
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5435}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dispersion -d dispersion"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:
