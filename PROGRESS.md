@@ -63,3 +63,12 @@
 - Decision: a flight replay is computed again from the stored inputs, not stored. A test checks that it ends exactly where the stored case did. PDG runs have no replay.
 - Decision: web type checking uses one `tsconfig.json`. The Vite template splits it, and then plain `npx tsc --noEmit` checks nothing.
 - Next: Phase 8, benchmarks and README.
+
+## Phase 8: benchmarks, docs and final run
+- Done: benchmark, scaling and reproducibility scripts, README with generated tables, diagram and screenshots, `make results`, and a CI check that the README matches `results/`.
+- Final run: a fresh clone with a new environment, an empty database and the old results removed. `make results` finished with exit code 0 in 6 minutes. Accuracy, failure, sensitivity and convergence figures matched the earlier run. Only timings changed.
+- Results: 77 tests pass with a database. In clean Linux containers on Python 3.11 and 3.12, 71 pass and 6 skip (they need a database or the pdg extra). Ruff, the web lint, type check and build pass. A cold `docker compose up --build` serves both runs from PostgreSQL.
+- Coverage: 89% of lines in `dispersion/` and `api/`. The plan sets no minimum. Code that runs in PDG worker processes and command-line entry points is under-counted.
+- Finding: the speedup is 25x on 1 thread and 275x on 14 threads. The plan quotes 87x and about 90x from its sandbox. On this Mac the pure Python version is much faster than it was there, so the 1-thread ratio is smaller.
+- Finding: Slurm scaling is best at 8 tasks. The scheduler had 10 cores, so 16 and 32 tasks only add start-up cost.
+- Open: the repo is not public and CI has not run on GitHub. The Slurm run is single-node. Both are in `HUMAN_STEPS.md`.

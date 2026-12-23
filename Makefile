@@ -38,3 +38,18 @@ slurm:
 
 scaling:
 	scripts/dev_slurm.sh python3 scripts/scaling_benchmark.py --runs-dir /shared
+
+# Measure everything again, then rebuild the README tables. Needs Docker and the pdg extra.
+.PHONY: results tables
+results:
+	$(PY) -m dispersion.orchestrate local --config configs/nominal.yaml
+	$(PY) scripts/analyze.py
+	$(PY) scripts/check_reproducibility.py
+	$(PY) scripts/compare_guidance.py
+	$(MAKE) bench
+	docker compose up -d --wait postgres
+	DATABASE_URL=$(DB_URL) $(PY) scripts/benchmark_db.py
+	$(MAKE) slurm scaling tables
+
+tables:
+	$(PY) scripts/make_readme_tables.py

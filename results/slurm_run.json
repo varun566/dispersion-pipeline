@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-23T02:19:17+00:00",
+  "measured_at": "2026-12-23T02:44:58+00:00",
   "environment": {
     "cpu": "Apple M4 Pro",
     "cores": 14,
@@ -14,7 +14,7 @@
   "tasks_from_this_job": 32,
   "cases": 10000,
   "unique_case_ids": 10000,
-  "wall_s": 6.349973169002624,
+  "wall_s": 8.04373337799916,
   "resubmit_did_work": false,
   "violating_cases": 0,
   "miss_p95_m": 0.0674574868033531,

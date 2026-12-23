@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-23T02:15:55+00:00",
+  "measured_at": "2026-12-23T02:43:44+00:00",
   "environment": {
     "cpu": "Apple M4 Pro",
     "cores": 14,
@@ -48,7 +48,7 @@
         "out_of_propellant": 0,
         "not_landed": 0
       },
-      "wall_ms_per_case_one_core": 0.11786914546974003
+      "wall_ms_per_case_one_core": 0.1175579794216901
     },
     "pdg": {
       "landed_pct": 100.0,
@@ -89,8 +89,8 @@
         "out_of_propellant": 1,
         "not_landed": 0
       },
-      "wall_ms_per_case_one_core": 2873.8465103670023
+      "wall_ms_per_case_one_core": 2769.21280726674
     }
   },
-  "pdg_cost_ratio": 24381.6691714694
+  "pdg_cost_ratio": 23556.144983858107
 }

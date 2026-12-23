@@ -1,0 +1,17 @@
+{
+  "measured_at": "2026-12-23T02:43:49+00:00",
+  "environment": {
+    "cpu": "Apple M4 Pro",
+    "cores": 14,
+    "platform": "Darwin arm64",
+    "python": "3.12.16"
+  },
+  "cases": 10000,
+  "python_sample": 40,
+  "python_s_extrapolated": 30.34391673281789,
+  "numba_1_thread_s": 1.2026087921112776,
+  "numba_all_threads_s": 0.1104634590446949,
+  "threads": 14,
+  "speedup_1_thread": 25.2317436325629,
+  "speedup_all_threads": 274.69641993141244
+}
