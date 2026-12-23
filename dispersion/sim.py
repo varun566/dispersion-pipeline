@@ -253,3 +253,14 @@ def simulate_batch_python(params: np.ndarray) -> np.ndarray:
         fly(p.tolist(), row, no_traj)                       # lists avoid slow NumPy scalar access
         out[i] = row
     return out
+
+
+def simulate_paths(params: np.ndarray, every_s: float = 0.4) -> list[np.ndarray]:
+    """Thinned time histories of several cases, always including the last instant of each flight."""
+    step = max(round(every_s / DT), 1)
+    paths = []
+    for p in _check(params):
+        _, traj = simulate_trajectory(p)
+        rows = np.append(np.arange(0, len(traj) - 1, step), len(traj) - 1)
+        paths.append(traj[rows])
+    return paths

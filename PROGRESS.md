@@ -55,3 +55,11 @@
 - Finding: Sobol indices of raw miss do not settle, even with 1.8 million flights, because a few crashes hold most of the variance. The plan's raw-miss result is still reported, marked as not settled, and log miss was added. It does settle.
 - Finding: the long ellipse axis needs about 100,000 cases for a 5% interval. The 95th-percentile miss needs far fewer.
 - Next: Phase 7, dashboard.
+
+## Phase 7: web dashboard
+- Done: Vite, React and TypeScript app with a run picker, touchdown scatter, violation table with filters, Sobol chart, two-run comparison and case drill-down. Extra: a 3-D view of real flights, failure rules, and the convergence and guidance studies. Docker Compose starts PostgreSQL, a one-off sample job, the API and the web server.
+- Results: `docker compose up` serves both sample runs at http://localhost:5173 from PostgreSQL. `npm run build`, `npx tsc --noEmit` and the linter pass. Checked in a browser in light and dark themes, at desktop and phone width, and with the keyboard alone. No console errors.
+- Decision: charts are hand-written SVG and canvas, because the plan allows no extra frontend packages.
+- Decision: a flight replay is computed again from the stored inputs, not stored. A test checks that it ends exactly where the stored case did. PDG runs have no replay.
+- Decision: web type checking uses one `tsconfig.json`. The Vite template splits it, and then plain `npx tsc --noEmit` checks nothing.
+- Next: Phase 8, benchmarks and README.

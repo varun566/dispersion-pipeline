@@ -39,3 +39,28 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev,pdg]"
       - run: pytest -q tests/test_guidance_plugins.py
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait
+      - run: curl --fail --silent http://localhost:5173/ | grep -q "Landing dispersions"
+      - run: curl --fail --silent http://localhost:5173/api/health | grep -q '"store":"postgres","runs":2'

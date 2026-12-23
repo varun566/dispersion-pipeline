@@ -55,6 +55,15 @@ def sobol_indices(cfg: RunConfig, n_base: int = 32_768, seed: int = 0) -> dict:
     return result
 
 
+def already_done(run_dir: Path, cfg: RunConfig, n_base: int) -> bool:
+    """True when the run folder holds this exact study."""
+    path = run_dir / "sensitivity.json"
+    if not path.exists():
+        return False
+    old = json.loads(path.read_text())
+    return old["case_hash"] == cfg.case_hash() and old["n_base"] == n_base
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run_dirs", nargs="+", type=Path)
@@ -62,6 +71,9 @@ def main() -> None:
     a = ap.parse_args()
     for run_dir in a.run_dirs:
         cfg = config_from_dict(json.loads((run_dir / "run.json").read_text())["config"])
+        if already_done(run_dir, cfg, a.n_base):
+            print(f"{cfg.run_id}: sensitivity study already done")
+            continue
         result = sobol_indices(cfg, a.n_base)
         write_atomic(run_dir / "sensitivity.json", json.dumps(result, indent=2).encode())
         for target, data in result["targets"].items():

@@ -89,3 +89,5 @@ def test_sensitivity_command_writes_into_the_run(tmp_path, monkeypatch):
     sensitivity.main()
     saved = json.loads((tmp_path / "s" / "sensitivity.json").read_text())
     assert saved["case_hash"] == cfg.case_hash() and saved["simulations"] == 64 * 14
+    monkeypatch.setattr(sensitivity, "sobol_indices", None)
+    sensitivity.main()                                      # the finished study is not computed again

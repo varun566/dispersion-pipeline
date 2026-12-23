@@ -1,5 +1,15 @@
 # Local tool only. Every port is bound to this machine.
 name: dispersion-pipeline
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: api/Dockerfile
+  image: dispersion-api
+  environment:
+    DATABASE_URL: postgresql://dispersion:${POSTGRES_PASSWORD:-dispersion}@postgres:5432/dispersion
+  volumes: [runs:/data]
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -14,5 +24,32 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  # Creates and loads the two sample runs, then stops.
+  seed:
+    <<: *backend
+    command: ["sh", "api/seed_samples.sh"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  api:
+    <<: *backend
+    depends_on:
+      seed: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: web
+    image: dispersion-web
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:${WEB_PORT:-5173}:5173"]
+
 volumes:
   pgdata:
+  runs:
