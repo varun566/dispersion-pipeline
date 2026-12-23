@@ -7,22 +7,23 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 
 from dispersion.analysis import flag_violations, summarize
+from dispersion.run_shard import read_cases
 
 app = FastAPI(title="Dispersion pipeline")
 
 
 def load_cases(run_id: str) -> pd.DataFrame:
     folder = Path(os.environ.get("RUNS_DIR", "runs")) / run_id
-    files = sorted(folder.glob("shard-*.parquet"))
-    if not files:
-        raise HTTPException(404, f"run '{run_id}' not found")
-    return pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    try:
+        return read_cases(folder)
+    except FileNotFoundError as err:
+        raise HTTPException(404, f"run '{run_id}' not found") from err
 
 
 @app.get("/runs")
 def runs() -> list[dict]:
     root = Path(os.environ.get("RUNS_DIR", "runs"))
-    return [json.loads(p.read_text()) for p in sorted(root.glob("*/run.json"))]
+    return [json.loads(p.read_text())["config"] for p in sorted(root.glob("*/run.json"))]
 
 
 @app.get("/runs/{run_id}/summary")

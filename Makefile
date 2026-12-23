@@ -17,7 +17,7 @@ bench:
 	$(PY) scripts/benchmark.py --cases 10000 --python-sample 40
 
 run:
-	$(PY) -m dispersion.run_shard --run-id $(RUN) --cases 10000
+	$(PY) -m dispersion.run_shard --config configs/nominal.yaml
 
 up:
 	docker compose up --build

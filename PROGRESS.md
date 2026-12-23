@@ -16,3 +16,11 @@
 - Results: `make lint test` passes (6 tests) on local Python 3.12, and in clean Linux containers on Python 3.11 and 3.12 running the CI steps.
 - Open: the workflow has not run on GitHub, because the repo is not published.
 - Next: Phase 2, configs and sampling.
+
+## Phase 2: configurable runs and sampling
+- Done: YAML configs with strict validation, three distributions, Latin hypercube option, full config in `run.json`.
+- Results: 37 tests pass. Shard invariance (1, 3 and 32 shards) and byte-identical Parquet hold in all four sampling modes.
+- Decision: normals now come from the inverse CDF of per-case uniforms, so all modes and the Sobol study share one path.
+- Decision: a run folder refuses a config that would change its cases, instead of mixing two runs.
+- Finding: strong wind alone (15 m/s sigma) broke 1 case in 10,000. The stress config also widens mass, thrust, drag and velocity.
+- Next: Phase 3, guidance plugins.

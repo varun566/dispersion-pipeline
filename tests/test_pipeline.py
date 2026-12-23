@@ -7,13 +7,9 @@ from fastapi.testclient import TestClient
 from api.main import app
 from dispersion.analysis import GAUSSIAN_3SIGMA_2D, ellipse, flag_violations
 from dispersion.cases import MEANS, sample_cases
-from dispersion.run_shard import build_table, run_shard
+from dispersion.config import RunConfig
+from dispersion.run_shard import build_table, read_cases, run_shard
 from dispersion.sim import OUTPUT_NAMES, simulate_batch, simulate_batch_python
-
-
-def read_run(folder):
-    return pd.concat([pd.read_parquet(p) for p in sorted(folder.glob("shard-*.parquet"))],
-                     ignore_index=True)
 
 
 def test_shard_count_does_not_change_any_case(tmp_path):
@@ -21,8 +17,8 @@ def test_shard_count_does_not_change_any_case(tmp_path):
     for shards in (1, 3, 32):
         folder = tmp_path / str(shards)
         for s in range(shards):
-            run_shard(folder, 7, 200, shards, s)
-        tables.append(read_run(folder))
+            run_shard(folder, RunConfig("x", cases=200, shards=shards), s)
+        tables.append(read_cases(folder))
     pd.testing.assert_frame_equal(tables[0], tables[1], check_exact=True)
     pd.testing.assert_frame_equal(tables[0], tables[2], check_exact=True)
 
@@ -60,7 +56,7 @@ def test_ellipse_recovers_a_known_gaussian():
 def test_run_to_api_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setenv("RUNS_DIR", str(tmp_path))
     for s in range(2):
-        run_shard(tmp_path / "demo", 7, 100, 2, s)
+        run_shard(tmp_path / "demo", RunConfig("demo", cases=100, shards=2), s)
     client = TestClient(app)
     assert client.get("/runs").json()[0]["run_id"] == "demo"
     assert client.get("/runs/demo/summary").json()["n_cases"] == 100

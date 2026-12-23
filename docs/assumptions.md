@@ -45,6 +45,15 @@ can be compared on the same cases.
 
 Inputs are independent. Real wind components and state errors are often correlated.
 
+## Sampling
+- Each case draws 12 uniforms from its own stream, seeded by `(run seed, case id)`. Each uniform goes through
+  the inverse CDF of its input's distribution: `normal`, `uniform` or `truncated_normal`.
+- Latin hypercube sampling gives every input exactly one case per stratum. The strata depend on the number of
+  cases, so changing `cases` changes every case. Plain sampling keeps existing cases when a run grows.
+- An input left out of a config keeps its default distribution. `run.json` stores the full resolved config.
+- Byte-for-byte reproducibility holds on one platform with the same package versions. Another CPU or math library
+  can change the last digits.
+
 ## Limits
 A case is flagged when its miss is above 1 m, its touchdown speed is above 2 m/s, it runs out of
 propellant, or it does not land within 120 s.

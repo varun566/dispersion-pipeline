@@ -1,0 +1,22 @@
+# Baseline run. Scales multiply the nominal value. Position and velocity are east, north, up.
+run_id: nominal
+description: Baseline dispersions, plain Monte Carlo
+seed: 7
+cases: 10000
+shards: 32
+guidance: zemzev
+latin_hypercube: false
+limits: {miss_m: 1.0, touchdown_mps: 2.0}
+inputs:
+  thrust_scale: {dist: normal, mean: 1.0, sigma: 0.02}
+  isp_scale:    {dist: normal, mean: 1.0, sigma: 0.01}
+  cd_scale:     {dist: normal, mean: 1.0, sigma: 0.1}
+  wind_e_mps:   {dist: normal, mean: 0.0, sigma: 5.0}
+  wind_n_mps:   {dist: normal, mean: 0.0, sigma: 5.0}
+  mass_kg:      {dist: normal, mean: 25000.0, sigma: 500.0}
+  x0_m:         {dist: normal, mean: 400.0, sigma: 50.0}
+  y0_m:         {dist: normal, mean: -300.0, sigma: 50.0}
+  z0_m:         {dist: normal, mean: 1500.0, sigma: 100.0}
+  vx0_mps:      {dist: normal, mean: -20.0, sigma: 5.0}
+  vy0_mps:      {dist: normal, mean: 15.0, sigma: 5.0}
+  vz0_mps:      {dist: normal, mean: -90.0, sigma: 5.0}
