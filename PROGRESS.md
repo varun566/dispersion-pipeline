@@ -32,3 +32,10 @@
 - Decision: the PDG extra is pinned to a commit of the public companion repo. CI installs it in one job.
 - Finding: PDG takes seconds per case against about 0.1 ms, and it burns more propellant in closed loop. The cause was traced (drag missing from its plan) and is in `docs/assumptions.md`.
 - Next: Phase 4, SLURM.
+
+## Phase 4: execution on SLURM
+- Done: idempotent shards (a file is reused only if it reads in full and holds the right cases), retries, status files, `orchestrate.py` with `submit`, `status`, `merge` and `local`, shared Numba cache, `scripts/slurm_run.py`, `scripts/scaling_benchmark.py`.
+- Results: 53 tests pass. A real 32-task array on Slurm 24.11 flew 10,000 cases, `merge` found 10,000 unique ids, and a second `submit` did no work. Evidence: `results/slurm_run.json`.
+- Decision: Option C, a single-node Slurm in Docker, because no cluster login or cloud VM was available. The plan calls Option C "development only", so the multi-node run stays open in `HUMAN_STEPS.md`.
+- Finding: Linux and macOS agree to about 4e-11 but not bit for bit, because their math libraries differ. Byte-for-byte claims are limited to one platform.
+- Next: Phase 5, storage.

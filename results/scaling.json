@@ -1,0 +1,102 @@
+{
+  "measured_at": "2026-12-23T02:20:20+00:00",
+  "environment": {
+    "cpu": "Apple M4 Pro",
+    "cores": 14,
+    "platform": "Linux aarch64",
+    "python": "3.12.16"
+  },
+  "scheduler": "slurm-wlm 24.11.5",
+  "cores_available_to_slurm": 10,
+  "repeats": 1,
+  "rows": [
+    {
+      "cases": 10000,
+      "array_tasks": 1,
+      "wall_s": 4.176641876998474,
+      "all_wall_s": [
+        4.176641876998474
+      ],
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "efficiency_on_available_cores": 1.0
+    },
+    {
+      "cases": 10000,
+      "array_tasks": 8,
+      "wall_s": 1.8405971259999205,
+      "all_wall_s": [
+        1.8405971259999205
+      ],
+      "speedup": 2.2691776587065333,
+      "efficiency": 0.28364720733831666,
+      "efficiency_on_available_cores": 0.28364720733831666
+    },
+    {
+      "cases": 10000,
+      "array_tasks": 16,
+      "wall_s": 3.4742392519983696,
+      "all_wall_s": [
+        3.4742392519983696
+      ],
+      "speedup": 1.2021745119010112,
+      "efficiency": 0.0751359069938132,
+      "efficiency_on_available_cores": 0.12021745119010112
+    },
+    {
+      "cases": 10000,
+      "array_tasks": 32,
+      "wall_s": 4.791699127999891,
+      "all_wall_s": [
+        4.791699127999891
+      ],
+      "speedup": 0.8716410954503838,
+      "efficiency": 0.027238784232824494,
+      "efficiency_on_available_cores": 0.08716410954503838
+    },
+    {
+      "cases": 100000,
+      "array_tasks": 1,
+      "wall_s": 14.479622505998123,
+      "all_wall_s": [
+        14.479622505998123
+      ],
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "efficiency_on_available_cores": 1.0
+    },
+    {
+      "cases": 100000,
+      "array_tasks": 8,
+      "wall_s": 3.224509918996773,
+      "all_wall_s": [
+        3.224509918996773
+      ],
+      "speedup": 4.49048781667358,
+      "efficiency": 0.5613109770841975,
+      "efficiency_on_available_cores": 0.5613109770841975
+    },
+    {
+      "cases": 100000,
+      "array_tasks": 16,
+      "wall_s": 4.073733877004997,
+      "all_wall_s": [
+        4.073733877004997
+      ],
+      "speedup": 3.5543859621590004,
+      "efficiency": 0.22214912263493752,
+      "efficiency_on_available_cores": 0.3554385962159
+    },
+    {
+      "cases": 100000,
+      "array_tasks": 32,
+      "wall_s": 9.419537754001794,
+      "all_wall_s": [
+        9.419537754001794
+      ],
+      "speedup": 1.5371903467180863,
+      "efficiency": 0.0480371983349402,
+      "efficiency_on_available_cores": 0.15371903467180864
+    }
+  ]
+}

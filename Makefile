@@ -24,3 +24,11 @@ up:
 
 down:
 	docker compose down
+
+# Real 32-task array and scaling study on the single-node development Slurm (needs Docker)
+.PHONY: slurm scaling
+slurm:
+	scripts/dev_slurm.sh python3 scripts/slurm_run.py --runs-dir /shared
+
+scaling:
+	scripts/dev_slurm.sh python3 scripts/scaling_benchmark.py --runs-dir /shared
