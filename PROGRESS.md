@@ -24,3 +24,11 @@
 - Decision: a run folder refuses a config that would change its cases, instead of mixing two runs.
 - Finding: strong wind alone (15 m/s sigma) broke 1 case in 10,000. The stress config also widens mass, thrust, drag and velocity.
 - Next: Phase 3, guidance plugins.
+
+## Phase 3: guidance plugins
+- Done: plugin interface, ZEM/ZEV plugin, PDG adapter on a process pool, `--guidance` flag, `guidance` column, `scripts/compare_guidance.py`.
+- Results: 42 tests pass, including 20 cases through both plugins on identical inputs. The 300-case comparison is in `results/guidance_comparison.json`.
+- Decision: `--guidance` adds the law to the run id, so two laws never share a folder.
+- Decision: the PDG extra is pinned to a commit of the public companion repo. CI installs it in one job.
+- Finding: PDG takes seconds per case against about 0.1 ms, and it burns more propellant in closed loop. The cause was traced (drag missing from its plan) and is in `docs/assumptions.md`.
+- Next: Phase 4, SLURM.

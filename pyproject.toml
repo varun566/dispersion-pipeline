@@ -39,6 +39,7 @@ markers = ["db: needs a PostgreSQL server at DATABASE_URL, skipped when none is 
 
 [tool.ruff]
 line-length = 110
+src = [".", "scripts"]
 target-version = "py311"
 extend-exclude = ["web"]
 

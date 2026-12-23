@@ -31,6 +31,14 @@ can be compared on the same cases.
 - If no time-to-go fits, the terminal controller flies the whole descent. That case will usually fail, and it is counted.
 - Below the gate, or in the last 0.5 s of the ZEM/ZEV leg, a PD controller holds the pad centre and slows to -1 m/s.
 
+### PDG plugin
+- `--guidance pdg` flies the companion repo's closed loop unchanged: a convex plan re-solved at 4 Hz to a gate at
+  10 m, then its own terminal controller at 1 m/s. Its planner ignores drag.
+- "Fuel-optimal" applies to each plan, not to the closed loop. The open-loop nominal optimum takes 17.5 s. In flight,
+  drag slows the vehicle, it falls behind the plan, and the companion's replanner stretches the time-to-go. The gate
+  comes at 25.8 s, against 21.2 s for ZEM/ZEV. The slow last 10 m adds more hover time. This is why PDG burns more
+  propellant here.
+
 ## Dispersions (default, one sigma)
 | Input | Mean | Sigma |
 |---|---|---|
