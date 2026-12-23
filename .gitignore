@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.numba_cache/
+.coverage
+.DS_Store
+# Run data is regenerated from configs. Only results/ is committed.
+/runs/
+node_modules/
+web/dist/
+# Credentials
+.env
+*.pem
+*.key

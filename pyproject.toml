@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dispersion-pipeline"
+version = "0.1.0"
+description = "Monte Carlo dispersion analysis pipeline for simulated booster landings"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Venkata Shiva Varun Nagulapalli" }]
+dependencies = [
+    "numpy>=1.26",
+    "numba>=0.60",
+    "pyarrow>=16",
+    "pandas>=2.2",
+    "fastapi>=0.111",
+    "uvicorn>=0.30",
+    "psycopg[binary]>=3.2",
+    "PyYAML>=6.0",
+    "SALib>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "httpx>=0.27"]
+# Companion repo, needed only for `--guidance pdg`. Pinned so results can be reproduced.
+pdg = ["booster-gnc-sim @ git+https://github.com/varun566/booster-gnc-sim.git@7c736b3a94af18056c9e8357900605c3ba3777fb"]
+
+[tool.setuptools.packages.find]
+include = ["dispersion*", "api*"]
+
+[tool.setuptools.package-data]
+dispersion = ["schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["db: needs a PostgreSQL server at DATABASE_URL, skipped when none is reachable"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]   # scripts add the repo root to sys.path before importing
