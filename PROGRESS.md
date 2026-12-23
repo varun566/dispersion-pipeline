@@ -1,0 +1,18 @@
+# Progress
+
+## Decisions
+- **Starter zip missing.** `dispersion-pipeline.zip` was not on this machine, inside any other archive in Downloads, or on GitHub. The starter was rebuilt from Section 2 of the build plan and committed as phase 0. The spec's sandbox numbers belong to the original zip, so they are never quoted as results of this repo.
+- **Spec file.** The instructions name `booster-gnc-sim BUILD PLAN (1).md`, but the attached file is the dispersion-pipeline plan and `booster-gnc-sim` is already finished. This repo follows the dispersion-pipeline plan.
+- **Commits.** The plan says one commit per task and the owner says one per phase named `phase N: <summary>`. The owner's instruction wins.
+- **Extra dependencies.** PyYAML (YAML configs) and SALib (Sobol) are required by the plan's own tasks. `httpx` is needed by FastAPI's test client. Nothing else was added.
+- **Not applicable.** The instructions mention an answer key, a seeded gap file and a minimum coverage. The plan has none of these.
+
+## Phase 0: starter prototype
+- Done: simulator, sampling, shard runner, analysis, API, benchmark script, 6 tests. The starter's PostgreSQL, SLURM and web files were never run, so they are written fresh in Phases 4, 5 and 7.
+- Finding: the interpreted baseline takes about 3 ms per case on an M4 Pro, much faster than the plan's sandbox, so the speedup ratio is lower here.
+
+## Phase 1: repo hygiene
+- Done: `pyproject.toml`, ruff, Makefile, CI matrix, `docs/assumptions.md`.
+- Results: `make lint test` passes (6 tests) on local Python 3.12, and in clean Linux containers on Python 3.11 and 3.12 running the CI steps.
+- Open: the workflow has not run on GitHub, because the repo is not published.
+- Next: Phase 2, configs and sampling.
